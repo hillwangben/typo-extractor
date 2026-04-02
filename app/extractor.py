@@ -66,11 +66,17 @@ class Block:
     x1: int = 0; y1: int = 0
 
     def to_dict(self):
+        # 汇总该 block 内所有文字
+        block_text = " ".join(
+            "".join(s.text for s in line.spans)
+            for line in self.lines
+        )
         return {
             "block_id": self.block_id,
             "block_type": self.block_type,
             "alignment": self.alignment,
             "bbox": [self.x0, self.y0, self.x1, self.y1],
+            "text": block_text,
             "lines": [l.to_dict() for l in self.lines]
         }
 

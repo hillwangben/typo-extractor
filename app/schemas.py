@@ -46,6 +46,7 @@ class BlockOut(BaseModel):
     block_type: str
     alignment: str
     bbox: List[int]  # [x0, y0, x1, y1]
+    text: str = ""   # 该 bbox 区域内的汇总文字
     lines: List[TextLineOut]
 
 
